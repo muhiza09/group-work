@@ -73,7 +73,11 @@ input,select,textarea{outline:none}
 .pg.on{display:block}
 
 /* ─── HERO ─── */
-.hero{padding:120px 0 60px;position:relative}
+.hero{padding:120px 0 60px;position:relative;min-height:calc(100vh - var(--nav));overflow:hidden}
+.hero-video-bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero-video-bg video{width:100%;height:100%;object-fit:cover;filter:brightness(.45);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,20,.35),rgba(26,26,26,.65));mix-blend-mode:multiply;}
+.hero > .container{position:relative;z-index:1}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(212,175,55,.05),transparent 50%);pointer-events:none}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .badge-line{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(212,175,55,.2);background:rgba(212,175,55,.05);color:var(--gold);border-radius:999px;padding:7px 16px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:20px}
@@ -317,6 +321,13 @@ h3{font-weight:700;letter-spacing:-.01em}
 .video-wrap{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .video-wrap video,.video-wrap iframe{width:100%;height:100%;object-fit:cover;display:block}
 .video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);cursor:pointer;transition:background .2s}
+
+.page-banner{display:grid;grid-template-columns:1.4fr .9fr;gap:18px;align-items:center;margin-bottom:28px}
+.page-banner .banner-card{background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(255,255,255,.08));border:1px solid var(--line);border-radius:22px;padding:24px}
+.page-banner .banner-card h3{margin-bottom:12px}
+.page-banner .banner-card p{color:var(--text2);line-height:1.75}
+.page-banner img{width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+@media(max-width:768px){.page-banner{grid-template-columns:1fr}} 
 .video-play:hover{background:rgba(0,0,0,.1)}
 .video-play svg{width:72px;height:72px;fill:rgba(255,255,255,.9);filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
 .video-info h2{color:#fff}
@@ -408,7 +419,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <!-- ═══ PAGES ═══ -->
 <!-- HOME -->
 <div class="pg on" id="pg-home">
-  <div class="hero"><div class="container"><div class="hero-grid">
+  <div class="hero"><div class="hero-video-bg"><video poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=675&fit=crop" muted loop playsinline autoplay><source src="https://cdn.coverr.co/videos/coverr-luxury-pool-at-night-1584/1080p.mp4" type="video/mp4"></video><div class="hero-overlay"></div></div><div class="container"><div class="hero-grid">
     <div>
       <div class="badge-line"><span class="pulse"></span><span>Where Millionaires Meet Their Properties</span></div>
       <h1>Discover <span class="grad">Extraordinary</span> Luxury Properties</h1>
@@ -510,6 +521,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-listings" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Marketplace</div><h2>Premium Properties</h2></div><p>Discover verified luxury properties, vehicles, and exclusive assets.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Elevated Search</h3><p>Use our intelligent filters to find high-end listings, view premium assets and verify seller credentials instantly.</p></div><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&h=600&fit=crop" alt="Luxury Listings"></div>
   <div class="toolbar"><div class="sbar"><input id="SI" oninput="rList()" placeholder="Search properties..."><select id="CF" onchange="rList()"><option value="all">All Categories</option><option>House</option><option>Apartment</option><option>Car</option><option>Land</option><option>Yacht</option><option>Jewelry</option></select><select id="TF" onchange="rList()"><option value="all">Buy & Rent</option><option value="For sale">For Sale</option><option value="For rent">For Rent</option></select></div><button class="btn btn-gold" onclick="guard('publish')" style="font-size:.78rem;padding:7px 12px"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>List</button></div>
   <div class="l-grid" id="LG"></div>
 </div></div>
@@ -518,6 +530,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-dashboard" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Dashboard</div><h2>Your Workspace</h2></div></div>
+  <div class="page-banner"><div class="banner-card"><h3>Premium Control Center</h3><p>Track buyer activity, seller performance, and unlock verification or Pro status from the dashboard.</p></div><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&h=600&fit=crop" alt="Dashboard Workspace"></div>
   <div class="d-grid">
     <div class="d-side">
       <div class="p-card"><div class="av-big" id="dA">?</div><h3 id="dN">Guest User</h3><p id="dE">Sign in to access features</p><div id="dB" style="display:flex;gap:5px;justify-content:center;margin-top:6px"></div></div>
@@ -531,6 +544,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-publish" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Publish</div><h2>List Your Property</h2></div><p>Submit your luxury property for verification and approval.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Showcase Like a Pro</h3><p>Upload rich images, set premium pricing, and get fast approval from our verification team.</p></div><img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&h=600&fit=crop" alt="Property Upload"></div>
   <div class="pub-g">
     <form class="card fc" onsubmit="subList(event)">
       <div class="fr"><div class="fg"><label>Property Title</label><input id="iT" placeholder="Modern Beachfront Villa" required></div><div class="fg"><label>Category</label><select id="iC"><option>House</option><option>Apartment</option><option>Car</option><option>Land</option><option>Yacht</option><option>Jewelry</option></select></div></div>
@@ -552,6 +566,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-deals" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Deals</div><h2>Your Transactions</h2></div><p>Track bookings, offers, purchases and rental agreements.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Revenue in Motion</h3><p>Monitor every booking, accepted offer, and pro-level transaction from one centralized deal flow.</p></div><img src="https://images.unsplash.com/photo-1542223616-1e8d2b4a4f27?w=900&h=600&fit=crop" alt="Transaction Deals"></div>
   <div id="DL"></div>
 </div></div>
 
@@ -559,6 +574,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-agent" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Agent Portal</div><h2>Elite Agent Workspace</h2></div><p>Manage inspection jobs, verify properties, earn commissions.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Agent Command Center</h3><p>Accept jobs, verify premium listings and build your reputation with verification badges and Pro upgrades.</p></div><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=900&h=600&fit=crop" alt="Agent Portal"></div>
   <div class="mini-g" style="margin-bottom:20px"><div class="mini-s"><strong id="aO">0</strong><span>Open</span></div><div class="mini-s"><strong id="aM">0</strong><span>My Jobs</span></div><div class="mini-s"><strong id="aDn">0</strong><span>Done</span></div><div class="mini-s"><strong id="aE">$0</strong><span>Earned</span></div></div>
   <div class="ag-g">
     <div><div class="card fc"><h3>Available Jobs</h3><p class="fnote">Accept jobs to start inspecting.</p><div id="AJ" style="margin-top:12px"></div></div><div class="card fc" style="margin-top:14px"><h3>My Jobs</h3><div id="AT" style="margin-top:12px"></div></div></div>
@@ -570,6 +586,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-chat" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Messages</div><h2>Secure Communications</h2></div><p>Chat with buyers, sellers, and agents securely.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Secure Agent Messaging</h3><p>Keep every conversation private while coordinating viewings, offers, and approval steps.</p></div><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&h=600&fit=crop" alt="Secure Messaging"></div>
   <div class="chat-g">
     <div class="card t-panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Conversations</h3><button class="btn btn-ghost" onclick="rChat()" style="font-size:.72rem;padding:5px 8px"><svg viewBox="0 0 24 24" style="width:13px;height:13px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>Refresh</button></div><div id="TL"></div></div>
     <div class="card c-main"><div class="c-hdr" id="cH">Select a conversation</div><div class="c-sub" id="cS"></div><div class="msgs" id="MA"><p style="color:var(--muted);text-align:center;padding:36px 0">No messages yet.</p></div><div class="c-inp"><input id="MI" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendM()"><button class="btn btn-gold" onclick="sendM()" style="font-size:.78rem;padding:7px 12px"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send</button></div></div>
@@ -580,6 +597,7 @@ footer{padding:50px 0;border-top:1px solid var(--line);background:var(--surface)
 <div class="pg" id="pg-admin" style="padding-top:calc(var(--nav) + 36px)">
 <div class="container">
   <div class="sec-head"><div><div class="eyebrow">Admin</div><h2>Verification Panel</h2></div><p>Review and approve listings, manage users and agents.</p></div>
+  <div class="page-banner"><div class="banner-card"><h3>Admin Command Suite</h3><p>Grant verification badges, award Pro status, and manage seller access from this centralized control room.</p></div><img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=900&h=600&fit=crop" alt="Admin Control"></div>
   <div class="card fc" id="ALB" style="max-width:440px"><h3>Unlock Admin Panel</h3><p class="fnote">Enter admin password to access verification controls.</p><div style="display:flex;gap:8px;margin-top:12px"><input id="AP" type="password" placeholder="Password: luxury2024" style="flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:11px;padding:10px 12px"><button class="btn btn-gold" onclick="unlockA()" style="font-size:.78rem;padding:7px 12px"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Unlock</button></div></div>
   <div id="APL" class="hidden"><div class="card fc" style="margin-bottom:18px"><div class="a-tabs" id="ATB"></div></div><div id="AC"></div></div>
 </div></div>
@@ -646,7 +664,7 @@ var STARTER=[
   {id:6,title:'Platinum Diamond Necklace',category:'Jewelry',listingType:'For sale',price:485000,agentFee:48000,location:'Geneva, Switzerland',desc:'50-carat conflict-free diamond necklace, GIA certified, platinum setting. Museum-quality piece with complete provenance documentation.',img:IMG.jewelry,ownerEmail:'jewels@demo.com',ownerName:'Elena Ricci',status:'approved',verified:true,created:Date.now()-400000}
 ];
 
-function defs(){return{users:[],currentUser:null,listings:JSON.parse(JSON.stringify(STARTER)),pending:[],deals:[],threads:[],likes:{},notifications:[],agentTasks:[],adminUnlocked:false,theme:'light'}}
+function defs(){return{users:[],currentUser:null,listings:JSON.parse(JSON.stringify(STARTER)),pending:[],deals:[],threads:[],likes:{},notifications:[],agentTasks:[],verificationRequests:[],adminUnlocked:false,theme:'light'}}
 function load(){try{var r=localStorage.getItem('lmk');if(r)return Object.assign(defs(),JSON.parse(r))}catch(e){}return defs()}
 function save(){localStorage.setItem('lmk',JSON.stringify(S));rAll()}
 function $(id){return document.getElementById(id)}
@@ -687,13 +705,15 @@ function theme(t){S.theme=t;document.body.setAttribute('data-theme',t);document.
 
 // ─── AUTH ───
 function reqLogin(){if(!S.currentUser){toast('Please sign in first.','err');authOpen('login');return false}return true}
+function requestVerification(){if(!reqLogin())return;var u=S.users.find(function(x){return x.email===S.currentUser.email});if(!u){toast('User not found.','err');return}if(u.verified){toast('Already verified.','ok');return}if(S.verificationRequests.some(function(r){return r.email===u.email})){toast('Verification already requested.','warn');return}S.verificationRequests.push({id:Date.now(),name:u.name,email:u.email,role:u.role,requested:Date.now()});notify('admin','Verification request from '+u.name,'approval');toast('Verification requested!','ok');save();rDash()}
+function buyPro(){if(!reqLogin())return;var u=S.users.find(function(x){return x.email===S.currentUser.email});if(!u){toast('User not found.','err');return}if(u.pro){toast('Already a Pro member.','ok');return}if(confirm('Upgrade to Pro for a demo fee of $199?')){u.pro=true;notify('admin',u.name+' upgraded to Pro','pro');toast('Pro account enabled!','ok');save();rDash()}} 
 function authOpen(mode){aMode=mode;oMod('authMod');$('nF').style.display=mode==='signup'?'block':'none';$('rF').style.display=mode==='signup'?'block':'none';$('aT').textContent=mode==='signup'?'Create Account':'Welcome Back';$('aSb').textContent=mode==='signup'?'Create Account':'Sign In';$('aLT').classList.toggle('on',mode==='login');$('aST').classList.toggle('on',mode==='signup')}
 function authSub(){
   var nm=$('aN').value.trim(),em=$('aE2').value.trim(),pw=$('aPw').value.trim(),rl=$('aR')?$('aR').value:'';
   if(!em||!pw||(aMode==='signup'&&!nm)){toast('Complete all fields.','err');return}
   if(aMode==='signup'){
     if(S.users.some(function(u){return u.email.toLowerCase()===em.toLowerCase()})){toast('Email taken.','err');return}
-    S.users.push({name:nm,email:em,password:pw,role:rl||'buyer',created:Date.now(),bio:'',verified:false,pro:rl==='agent'||rl==='seller'});
+    S.users.push({name:nm,email:em,password:pw,role:rl||'buyer',created:Date.now(),bio:'',verified:false,pro:false});
     S.currentUser={name:nm,email:em,role:rl||'buyer'};
   }else{
     var u=S.users.find(function(x){return x.email.toLowerCase()===em.toLowerCase()&&x.password===pw});
@@ -782,7 +802,7 @@ function rejL(id){var i=S.pending.findIndex(function(p){return p.id==id});if(i>=
 function dShow(tab){dTab=tab;document.querySelectorAll('.d-nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-dt')===tab)});rDC()}
 function rDash(){if(!S.currentUser){$('dA').textContent='?';$('dN').textContent='Guest User';$('dE').textContent='Sign in to access features';$('dB').innerHTML=''}else{$('dA').textContent=ini(S.currentUser.name);$('dN').innerHTML=h(S.currentUser.name)+(S.currentUser.role?'<span style="font-size:.6rem;padding:2px 6px;border-radius:5px;font-weight:700;text-transform:uppercase;background:var(--gold);color:#000;margin-left:5px">'+h(S.currentUser.role)+'</span>':'');$('dE').textContent=S.currentUser.email;var u=S.users.find(function(x){return x.email===S.currentUser.email});$('dB').innerHTML=(u&&u.verified?'<span class="ver-b">Verified</span>':'')+(u&&u.pro?'<span style="display:inline-flex;align-items:center;gap:3px;background:var(--primary);color:#fff;padding:2px 8px;border-radius:999px;font-size:.62rem;font-weight:700">Pro</span>':'')}rDC()}
 function dStats(){if(!S.currentUser)return{u:0,s:0,d:0,n:0};var u=S.listings.concat(S.pending).filter(function(p){return p.ownerEmail===S.currentUser.email}).length,s=0;Object.keys(S.likes||{}).forEach(function(id){if(S.likes[id].indexOf(S.currentUser.email)>-1)s++});return{u:u,s:s,d:S.deals.filter(function(d){return d.buyerEmail===S.currentUser.email||d.ownerEmail===S.currentUser.email}).length,n:myNots().length}}
-function rDC(){var b=$('DC'),st=dStats(),x='';switch(dTab){case 'overview':x='<h2>Welcome, '+h(S.currentUser?S.currentUser.name:'Guest')+'</h2><div class="mini-g"><div class="mini-s"><strong>'+st.u+'</strong><span>Uploads</span></div><div class="mini-s"><strong>'+st.s+'</strong><span>Saved</span></div><div class="mini-s"><strong>'+st.d+'</strong><span>Deals</span></div><div class="mini-s"><strong>'+st.n+'</strong><span>Notifications</span></div></div><div class="card fc" style="margin-top:14px"><h3 style="margin-bottom:8px">Quick Demo</h3><p class="fnote">Test different roles.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-primary" onclick="qDemo(\'buyer\')" style="font-size:.72rem;padding:5px 8px">Buyer</button><button class="btn btn-ghost" onclick="qDemo(\'seller\')" style="font-size:.72rem;padding:5px 8px">Seller</button><button class="btn btn-gold" onclick="qDemo(\'agent\')" style="font-size:.72rem;padding:5px 8px">Agent</button><button class="btn btn-ghost" onclick="qDemo(\'admin\')" style="font-size:.72rem;padding:5px 8px">Admin</button><button class="btn btn-bad" onclick="resetD()" style="font-size:.72rem;padding:5px 8px">Reset</button></div></div>';break;
+function rDC(){var b=$('DC'),st=dStats(),x='';switch(dTab){case 'overview':x='<h2>Welcome, '+h(S.currentUser?S.currentUser.name:'Guest')+'</h2><div class="mini-g"><div class="mini-s"><strong>'+st.u+'</strong><span>Uploads</span></div><div class="mini-s"><strong>'+st.s+'</strong><span>Saved</span></div><div class="mini-s"><strong>'+st.d+'</strong><span>Deals</span></div><div class="mini-s"><strong>'+st.n+'</strong><span>Notifications</span></div></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn btn-gold" onclick="guard(\'publish\')" style="font-size:.78rem;padding:8px 14px">Create Listing</button><button class="btn btn-primary" onclick="go(\'listings\')" style="font-size:.78rem;padding:8px 14px">Browse Market</button>'+(S.currentUser&&!S.users.find(function(x){return x.email===S.currentUser.email}).pro?'<button class="btn btn-ghost" onclick="buyPro()" style="font-size:.78rem;padding:8px 14px">Upgrade to Pro</button>':'')+(S.currentUser&&!S.users.find(function(x){return x.email===S.currentUser.email}).verified?'<button class="btn btn-ghost" onclick="requestVerification()" style="font-size:.78rem;padding:8px 14px">Request Verification</button>':'')+'</div><div class="card fc" style="margin-top:14px"><h3 style="margin-bottom:8px">Quick Demo</h3><p class="fnote">Test different roles.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-primary" onclick="qDemo(\'buyer\')" style="font-size:.72rem;padding:5px 8px">Buyer</button><button class="btn btn-ghost" onclick="qDemo(\'seller\')" style="font-size:.72rem;padding:5px 8px">Seller</button><button class="btn btn-gold" onclick="qDemo(\'agent\')" style="font-size:.72rem;padding:5px 8px">Agent</button><button class="btn btn-ghost" onclick="qDemo(\'admin\')" style="font-size:.72rem;padding:5px 8px">Admin</button><button class="btn btn-bad" onclick="resetD()" style="font-size:.72rem;padding:5px 8px">Reset</button></div></div>';break;
   case 'uploads':var all=S.currentUser?S.listings.concat(S.pending).filter(function(p){return p.ownerEmail===S.currentUser.email}):[];x='<h2>My Uploads</h2><div class="ls">'+(all.length?all.map(function(p){return '<div class="li"><div class="li-info"><strong>'+h(p.title)+'</strong><span>'+h(p.category)+' &middot; '+m$(p.price)+'</span></div><span class="tag '+(p.status==='approved'?'t-ver':'t-pen')+'">'+h(p.status)+'</span></div>'}).join(''):'<p class="fnote">No uploads.</p>')+'</div>';break;
   case 'saved':var ids=[];Object.keys(S.likes||{}).forEach(function(id){if(S.currentUser&&S.likes[id].indexOf(S.currentUser.email)>-1)ids.push(Number(id))});var favs=S.listings.filter(function(p){return ids.indexOf(p.id)>-1});x='<h2>Saved</h2><div class="ls">'+(favs.length?favs.map(function(p){return '<div class="li"><div class="li-info"><strong>'+h(p.title)+'</strong><span>'+m$(p.price)+'</span></div><button class="btn btn-ghost" onclick="openDet('+p.id+')" style="font-size:.72rem;padding:5px 8px">View</button></div>'}).join(''):'<p class="fnote">No saved.</p>')+'</div>';break;
   case 'mydeals':var ud=S.currentUser?S.deals.filter(function(d){return d.buyerEmail===S.currentUser.email||d.ownerEmail===S.currentUser.email}):[];x='<h2>My Deals</h2>'+(ud.length?ud.map(function(d){return '<div class="li" style="margin-bottom:6px"><div class="li-info"><strong>'+h(d.type)+' - '+h(d.listingTitle)+'</strong><span>'+m$(d.price)+' &middot; '+h(d.status)+'</span></div></div>'}).join(''):'<p class="fnote">No deals.</p>');break;
